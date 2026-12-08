@@ -1,6 +1,8 @@
 const {THREE:T,OrbitControls,RoundedBoxGeometry,RoomEnvironment,gsap}=VENDOR;
 const $=q=>document.querySelector(q), FONT='"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 與 style.css 的「上下排版」斷點一致：窄且不是手機橫放
+const STACK=matchMedia('(max-width:820px) and (min-height:501px)');
 const C1='#ffd52e',C2='#2fd9f7',CM='#ff6a7a';
 // ===== 狀態與訊號模型 =====
 const VD=[.05,.1,.2,.5,1,2,5], SD=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,.01,.02,.05,.1];
@@ -248,7 +250,7 @@ function walkTo(P,x,z,ry){const p=P.g.position,d=Math.hypot(x-p.x,z-p.z);if(d<.0
 // ===== 鏡頭 =====
 const V={all:['回到全景',[0,1.2,-.4],[.16,.25,1],7.3,3.3],bench:['工作台',[-.2,1.14,.1],[0,.3,1],1.75,.8],fg:['函數波產生器',[-.72,1.05,.1],[.02,.1,1],.76,.36],scope:['示波器',[.2,1.13,.06],[0,.06,1],.88,.5],sound:['聲速軌道',[1.3,1.05,0],[.1,.35,1],1.25,.5],board:['黑板',[0,2,-3.55],[0,.02,1],3.6,2.1],pc:['頻譜螢幕',[-1.6,1.22,-.12],[.35,.1,1],.75,.45]};
 let view='all';
-function go(k,fast){view=k;const[,t,d,w,h]=V[k],dir=new T.Vector3(...d).normalize(),tn=Math.tan(cam.fov*Math.PI/360),port=cam.aspect<1.1,pad=k==='all'?1:1.12;let dist=Math.max(h*pad/2/tn,w*pad/2/tn/cam.aspect);if(k==='all'&&port)dist=Math.min(dist,9);const tt=new T.Vector3(...t);if(k!=='all'&&k!=='board'&&innerWidth<=820)tt.y+=dist*tn*2*.02;const pos=tt.clone().addScaledVector(dir,dist);
+function go(k,fast){view=k;const[,t,d,w,h]=V[k],dir=new T.Vector3(...d).normalize(),tn=Math.tan(cam.fov*Math.PI/360),port=cam.aspect<1.1,pad=k==='all'?1:1.12;let dist=Math.max(h*pad/2/tn,w*pad/2/tn/cam.aspect);if(k==='all'&&port)dist=Math.min(dist,9);const tt=new T.Vector3(...t);if(k!=='all'&&k!=='board'&&STACK.matches)tt.y+=dist*tn*2*.02;const pos=tt.clone().addScaledVector(dir,dist);
  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));stopCam();if(fast||CALM){cam.position.copy(pos);orb.target.copy(tt);return}gsap.to(cam.position,{x:pos.x,y:pos.y,z:pos.z,duration:1.3,ease:'power2.inOut'});gsap.to(orb.target,{x:tt.x,y:tt.y,z:tt.z,duration:1.3,ease:'power2.inOut'})}
 function stopCam(){gsap.killTweensOf(cam.position);gsap.killTweensOf(orb.target)}
 orb.addEventListener('start',stopCam);orb.addEventListener('change',()=>{orb.target.x=clamp(orb.target.x,-4,4);orb.target.y=clamp(orb.target.y,.5,2.6);orb.target.z=clamp(orb.target.z,-3.6,3)});
@@ -354,7 +356,7 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;const t=
  ticks.forEach(f=>f(dt,t));moveMic();orb.update();rings.forEach(r=>{const s=1+(CALM?0:Math.sin(t*5)*.12);r.scale.set(s,s,1);r.material.opacity=.75+Math.sin(t*5)*.25});
  for(const o of Object.values(ctl))if(o.lit){const l=o.lit();if(o._l!==l){o._l=l;o.m.emissive.set(l?(o.col?'#7a1508':'#2fae3f'):'#000');o.m.color.set(l&&!o.col?'#9df0a6':o.col||'#f6f7f4')}}
  const a=srcV(S.wires.SPA,t)+srcV(S.wires.SPB,t);cone.position.x=.07+(CALM?0:clamp(a,-5,5)*.0012);
- if(t-tS>.033){capture(t-tS);tS=t;drawScope();texS.needsUpdate=true;drawFG();texF.needsUpdate=true;const p=pipOn&&!['scope','all','board'].includes(view)&&!(view==='bench'&&innerWidth>820);$('#pip').style.display=p?'block':'none';$('#stage').classList.toggle('haspip',p);if(p)pg.drawImage(cvS,0,0);showVal()}
+ if(t-tS>.033){capture(t-tS);tS=t;drawScope();texS.needsUpdate=true;drawFG();texF.needsUpdate=true;const p=pipOn&&!['scope','all','board'].includes(view)&&!(view==='bench'&&!STACK.matches);$('#pip').style.display=p?'block':'none';$('#stage').classList.toggle('haspip',p);if(p)pg.drawImage(cvS,0,0);showVal()}
  if(t-tB>.25){tB=t;drawBoard();texB.needsUpdate=true;drawPC();texP.needsUpdate=true;drawDMM();texM.needsUpdate=true;sound();const s=step();if(s.pv&&document.activeElement!==$('#pr'))s.pv();if(s.ck&&!passed&&s.ck(S))s.pass()}
  const W=$('#stage').clientWidth,H=$('#stage').clientHeight;for(const P of Object.values(people)){P.g.getWorldPosition(v3);v3.y+=1.92;v3.project(cam);const ok=view==='all'&&v3.z<1&&Math.abs(v3.x)<.95&&v3.y<.8&&v3.y>-.8;P.tag.style.display=ok?'':'none';if(ok)P.tag.style.transform=`translate(${(v3.x+1)/2*W}px,${(1-v3.y)/2*H}px) translate(-50%,-50%)`}
  renderer.render(scene,cam)}

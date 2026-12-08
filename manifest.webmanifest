@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "3D 波形實驗室",
+  "short_name": "波形實驗室",
+  "description": "高中物理 3D 虛擬實驗室：操作函數波產生器與示波器，含語音導覽、任務、李賽氏圖形、拍音、聲速測量、RC 電路與測驗。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#dfe6e4",
+  "theme_color": "#15262b",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "assets/images/preview-lab.png", "sizes": "1280x760", "type": "image/png", "form_factor": "wide", "label": "3D 實驗室全景" },
+    { "src": "assets/images/preview-lissajous.png", "sizes": "1280x760", "type": "image/png", "form_factor": "wide", "label": "李賽氏圖形" }
+  ]
+}

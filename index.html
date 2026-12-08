@@ -1,8 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D 波形實驗室</title>
 <meta name="description" content="高中物理 3D 虛擬實驗室：操作函數波產生器與示波器，含語音導覽、任務、李賽氏圖形、拍音、聲速測量、RC 電路與測驗。">
+<meta name="theme-color" content="#15262b">
+<meta name="color-scheme" content="light">
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="波形實驗室">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="assets/css/style.css"></head><body>
 <main id="stage"><canvas id="gl" aria-label="3D 物理實驗室，可拖曳旋轉"></canvas>
 <nav id="views" aria-label="鏡頭視角"></nav><canvas id="pip" width="800" height="600" aria-label="示波器螢幕"></canvas><div id="tags"></div><div id="tip"></div>
@@ -11,9 +21,11 @@
 <aside id="pan"><header><h1>3D 波形實驗室</h1><select id="chap" aria-label="選擇章節"></select><div class="bar"><i id="prog"></i></div></header>
 <div id="body"></div>
 <footer><button id="prev">上一步</button><button id="talk" class="pri">播放語音</button><button id="next">下一步</button><button id="auto" aria-pressed="false">自動導覽</button><button id="rate">語速 1.0</button><button id="snd" aria-pressed="true">喇叭聲 開</button></footer></aside>
+<div id="pwa" class="toast" role="status" aria-live="polite" hidden><span class="m"></span><button class="a pri" hidden></button><button class="x" aria-label="關閉提示">×</button></div>
 <noscript>請啟用 JavaScript 才能使用 3D 波形實驗室。</noscript>
-<!-- 載入順序不可更動：函式庫 → 教學內容 → 主程式 -->
+<!-- 載入順序不可更動：函式庫 → 教學內容 → 主程式 → PWA -->
 <script src="assets/js/vendor.min.js"></script>
 <script src="assets/js/lessons.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/pwa.js"></script>
 </body></html>
