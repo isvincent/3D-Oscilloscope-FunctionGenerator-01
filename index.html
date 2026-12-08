@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 波形實驗室</title>
+<meta name="description" content="高中物理 3D 虛擬實驗室：操作函數波產生器與示波器，含語音導覽、任務、李賽氏圖形、拍音、聲速測量、RC 電路與測驗。">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<main id="stage"><canvas id="gl" aria-label="3D 物理實驗室，可拖曳旋轉"></canvas>
+<nav id="views" aria-label="鏡頭視角"></nav><canvas id="pip" width="800" height="600" aria-label="示波器螢幕"></canvas><div id="tags"></div><div id="tip"></div>
+<div id="help">拖曳旋轉，滾輪縮放；按住旋鈕拖曳可轉動</div><section id="dock" hidden aria-live="polite"></section>
+<div id="load">3D 波形實驗室<br>正在布置實驗室…</div></main>
+<aside id="pan"><header><h1>3D 波形實驗室</h1><select id="chap" aria-label="選擇章節"></select><div class="bar"><i id="prog"></i></div></header>
+<div id="body"></div>
+<footer><button id="prev">上一步</button><button id="talk" class="pri">播放語音</button><button id="next">下一步</button><button id="auto" aria-pressed="false">自動導覽</button><button id="rate">語速 1.0</button><button id="snd" aria-pressed="true">喇叭聲 開</button></footer></aside>
+<noscript>請啟用 JavaScript 才能使用 3D 波形實驗室。</noscript>
+<!-- 載入順序不可更動：函式庫 → 教學內容 → 主程式 -->
+<script src="assets/js/vendor.min.js"></script>
+<script src="assets/js/lessons.js"></script>
+<script src="assets/js/app.js"></script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "wave-lab-3d",
+  "private": true,
+  "scripts": {
+    "vendor": "esbuild vendor-entry.js --bundle --minify --format=iife --legal-comments=inline --outfile=../assets/js/vendor.min.js"
+  },
+  "devDependencies": {
+    "three": "0.160.0",
+    "gsap": "3.12.5",
+    "esbuild": "0.28.2"
+  }
+}
